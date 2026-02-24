@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>✦ TODO</h1>
+        <div class="subtitle" id="today-date"></div>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="theme-toggle" title="ダークモード切替">🌙</button>
+        <button class="icon-btn" id="export-btn" title="JSONエクスポート">↓</button>
+        <button class="icon-btn" id="clear-completed-btn" title="完了済みを全て削除">🗑</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-total">0</div>
+        <div class="stat-label">合計</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-active">0</div>
+        <div class="stat-label">未完了</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-done">0</div>
+        <div class="stat-label">完了</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-section" id="progress-section" style="display:none">
+      <div class="progress-header">
+        <span>進捗</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-section">
+      <div class="input-row">
+        <input
+          type="text"
+          class="todo-input"
+          id="todo-input"
+          placeholder="新しいタスクを入力... (Enter で追加)"
+          maxlength="200"
+          autocomplete="off"
+        />
+        <button class="add-btn" id="add-btn">+ 追加</button>
+      </div>
+      <div class="input-meta">
+        <select class="meta-select" id="priority-select" title="優先度">
+          <option value="medium">🟡 中優先度</option>
+          <option value="high">🔴 高優先度</option>
+          <option value="low">🟢 低優先度</option>
+        </select>
+        <input type="date" class="meta-date" id="due-date" title="期限日" />
+      </div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">全て</button>
+        <button class="filter-btn" data-filter="active">未完了</button>
+        <button class="filter-btn" data-filter="completed">完了</button>
+      </div>
+      <input type="search" class="search-input" id="search-input" placeholder="🔍 タスクを検索..." />
+      <select class="sort-select" id="sort-select">
+        <option value="created">作成順</option>
+        <option value="priority">優先度順</option>
+        <option value="due">期限順</option>
+        <option value="alpha">名前順</option>
+      </select>
+    </div>
+
+    <!-- Bulk actions -->
+    <div class="bulk-actions" id="bulk-actions" style="display:none">
+      <span id="bulk-info">0 件のタスク</span>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="bulk-btn" id="select-all-btn">全て選択</button>
+        <button class="bulk-btn" id="complete-all-btn">全て完了</button>
+        <button class="bulk-btn danger" id="delete-completed-btn">完了済みを削除</button>
+      </div>
+    </div>
+
+    <!-- Todo List -->
+    <div class="todo-list" id="todo-list" role="list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
